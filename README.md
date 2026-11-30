@@ -153,5 +153,5 @@ Options:
 - [Migration](docs/MIGRATION.md) — live migration setup, NFS modes, adaptive downtime
 - [iommufd](docs/IOMMUFD.md) — iommufd VFIO backend setup and version requirements
 - [NVIDIA vGPU](docs/VGPU.md) — NVIDIA SR-IOV vGPU setup, GRID driver, test workflow
-- [GraceHopper](docs/GRACEHOPPER.md) — H100 GPU passthrough, domain topology, SMMUv3
+- [Grace](docs/GRACE.md) — H100 (v)GPU passthrough, Grace Blackwell vGPU, Vera Rubin vGPU, domain topology, SMMUv3
 - [TODO](docs/TODO.md) — items that are identified and will be added in the future.
