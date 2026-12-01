@@ -6,8 +6,7 @@ VFiasco is an automated test suite for validating PCI device passthrough
 using libvirt/QEMU on Linux hosts. It covers the full lifecycle of SR-IOV NIC
 virtual function (VF) and PF passthrough to virtual machines: boot, reboot,
 shutdown, suspend/resume, hotplug/unplug, live migration, failover VF,
-hugepages, NUMA, VLAN,
-and more. GPU PF passthrough with NVIDIA cards (A10, L4, Grace Hopper H100) is also supported.
+hugepages, NUMA, VLAN, and more. and more. GPU PF passthrough (NVIDIA A10, L4, GraceHopper H100) is also supported.
 
 VFiasco is derived from the Red Hat KVM QE team's test framework,
 originally developed by the **Beijing QE team**. The NIC SR-IOV
