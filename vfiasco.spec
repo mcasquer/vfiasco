@@ -23,7 +23,6 @@ Requires:       openssh
 
 Recommends:     fio
 Recommends:     iperf3
-Recommends:     netperf
 Recommends:     numactl
 Recommends:     NetworkManager
 Recommends:     nfs-utils

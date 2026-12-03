@@ -507,18 +507,6 @@ def get_process_res_memory(dst_file, process_name=None):
     return process_res_memory
 
 
-def run_netperf_test(_arch="x86_64"):
-    if _arch == "x86_64":
-        netperf_package = "http://download.eng.rdu2.redhat.com/brewroot/vol/rhel-8/packages/netperf/2.7.0/5.el8eng/x86_64/netperf-2.7.0-5.el8eng.x86_64.rpm"
-    commands.getoutput("dnf install -y %s" % netperf_package)
-    netperf_test = commands.getstatusoutput("netserver")
-    netperf_host_log = os.path.join(paths.TEST_DIR, "netperf_host.log")
-    files.create(netperf_host_log)
-    with open(netperf_host_log, "a+") as f:
-        f.write(str(netperf_test))
-    return netperf_test
-
-
 def install_sshpass_rpm(_arch="x86_64"):
     cmd_result = commands.getstatusoutput("dnf install -y sshpass")
     if cmd_result[0] != 0:
