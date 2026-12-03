@@ -34,6 +34,16 @@ dnf install -y \
 | `numactl` | `numactl` | NUMA policy tests |
 | `aer-inject` | `aer-inject` | PCIe AER error injection |
 
+> **RHEL hosts:** `aer-inject` is shipped in EPEL, not in the RHEL repositories.
+> Enable EPEL before installing it:
+>
+> ```bash
+> dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-$(rpm -E %rhel).noarch.rpm
+> ```
+>
+> If `aer-inject` is missing, the AER test tries to install it and, on RHEL,
+> installs the EPEL repository automatically first.
+
 #### Optional — required only for specific tests
 
 | RPM package | Purpose |

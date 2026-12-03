@@ -1292,14 +1292,60 @@ def running_executive_file(executive_file, *args):
     return cmd_output
 
 
+def _get_os_release():
+    os_release = {}
+    try:
+        with open("/etc/os-release") as f:
+            for line in f:
+                if "=" in line:
+                    key, value = line.strip().split("=", 1)
+                    os_release[key] = value.strip('"')
+    except OSError as err:
+        log.error("Failed to read /etc/os-release: %s" % err)
+    return os_release
+
+
+def install_epel_repo():
+    """Install the EPEL repository on RHEL hosts.
+
+    Returns True if EPEL was installed (or already present), False otherwise.
+    """
+    if is_installed("epel-release") == 0:
+        return True
+    os_release = _get_os_release()
+    if os_release.get("ID") != "rhel":
+        log.info("EPEL repository is only installed automatically on RHEL hosts")
+        return False
+    major = os_release.get("VERSION_ID", "").split(".")[0]
+    if not major.isdigit():
+        log.error("Could not determine the RHEL major version")
+        return False
+    epel_rpm = (
+        "https://dl.fedoraproject.org/pub/epel/epel-release-latest-%s.noarch.rpm"
+        % major
+    )
+    log.info("Installing the EPEL repository: %s" % epel_rpm)
+    cmd_result = commands.getstatusoutput("dnf install -y %s" % epel_rpm)
+    if cmd_result[0] != 0:
+        log.error(cmd_result[1])
+        log.error("Failed to install the EPEL repository")
+        return False
+    log.info("Installed the EPEL repository successfully")
+    return True
+
+
 def get_aer_tool():
     if is_installed("aer-inject") == 0:
         log.info("aer-inject is already installed")
         return True
     cmd_result = commands.getstatusoutput("dnf install -y aer-inject")
     if cmd_result[0] != 0:
+        log.info("aer-inject not available in the enabled repositories, trying EPEL")
+        if install_epel_repo():
+            cmd_result = commands.getstatusoutput("dnf install -y aer-inject")
+    if cmd_result[0] != 0:
         log.error(cmd_result[1])
-        log.error("Failed to install aer-inject rpm")
+        log.error("Failed to install aer-inject rpm (RHEL hosts need EPEL)")
         return False
     log.info("Installed aer-inject rpm successfully")
     return True

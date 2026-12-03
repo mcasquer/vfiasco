@@ -52,6 +52,7 @@ install -d %{buildroot}%{_sysconfdir}/%{name}
 install -p -m 0755 vfiasco.py %{buildroot}%{_datadir}/%{name}/
 cp -a tests/*.py %{buildroot}%{_datadir}/%{name}/tests/
 cp -a utils/*.py %{buildroot}%{_datadir}/%{name}/utils/
+cp -a utils/*.script %{buildroot}%{_datadir}/%{name}/utils/
 cp -a domain_xml/*.xml %{buildroot}%{_datadir}/%{name}/domain_xml/
 
 install -p -m 0644 config/host_devices.ini %{buildroot}%{_sysconfdir}/%{name}/
